@@ -11,7 +11,7 @@ export const profile = {
   tagline: 'Desarrollo Full Stack · Programación competitiva · Ciberseguridad',
   location: 'Morelia, Michoacán, México',
   email: 'geovanilobato475@gmail.com',
-  phone: '+52 443 130 7284',
+  cvPdf: '/CV-David-Geovani-Olvera-Lobato.pdf',
   github: 'https://github.com/Geovani-ol',
   linkedin: 'https://www.linkedin.com/in/david-geovani-olvera-lobato-084459397',
   summary:

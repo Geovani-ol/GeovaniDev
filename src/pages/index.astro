@@ -41,14 +41,12 @@ const year = new Date().getFullYear();
         <p class="summary">{profile.summary}</p>
         <div class="actions">
           <a class="btn btn-solid" href="#proyectos"><Icon name="code" size={16} />Ver proyectos</a>
-          <button class="btn btn-ghost" type="button" data-print><Icon name="download" size={16} />Descargar PDF</button>
+          <a class="btn btn-ghost" href={profile.cvPdf} download><Icon name="download" size={16} />Descargar CV</a>
         </div>
         <ul class="meta">
           <li><Icon name="pin" size={15} />{profile.location}</li>
           <li><a href={profile.github} target="_blank" rel="noreferrer"><Icon name="github" size={15} />Geovani-ol</a></li>
           <li><a href={profile.linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin" size={15} />LinkedIn</a></li>
-          <li class="print-only"><Icon name="mail" size={15} />{profile.email}</li>
-          <li class="print-only"><Icon name="phone" size={15} />{profile.phone}</li>
         </ul>
       </div>
 
@@ -220,7 +218,7 @@ const year = new Date().getFullYear();
       </div>
       <div class="actions center">
         <a class="btn btn-solid" href={`mailto:${profile.email}`}><Icon name="mail" size={16} />Enviar correo</a>
-        <button class="btn btn-ghost" type="button" data-print><Icon name="download" size={16} />Descargar CV en PDF</button>
+        <a class="btn btn-ghost" href={profile.cvPdf} download><Icon name="download" size={16} />Descargar CV en PDF</a>
       </div>
     </section>
   </main>
