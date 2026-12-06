@@ -1,11 +1,232 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import foto from '../assets/foto.jpeg';
+import { profile, stats, experience, education, skills, languages, featured, projects } from '../data/cv';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const year = new Date().getFullYear();
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title={`${profile.name} ${profile.lastName} · CV`}
+  description={`CV y portafolio de ${profile.name} ${profile.lastName}, estudiante de ${profile.role}.`}
+>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark">DG</span><span class="brand-text">/ cv</span></a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#experiencia">Experiencia</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#formacion">Formación</a>
+        <a href="#habilidades">Habilidades</a>
+      </nav>
+      <a class="btn btn-solid btn-sm" href="#contacto"><Icon name="mail" size={15} />Contacto</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="chip"><span class="dot"></span>Disponible para prácticas y proyectos</p>
+        <h1>
+          <span class="h1-line">{profile.name}</span>
+          <span class="h1-line h1-accent">{profile.lastName}</span>
+        </h1>
+        <p class="role mono">{profile.role}</p>
+        <p class="tagline">{profile.tagline}</p>
+        <p class="summary">{profile.summary}</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#proyectos"><Icon name="code" size={16} />Ver proyectos</a>
+          <button class="btn btn-ghost" type="button" data-print><Icon name="download" size={16} />Descargar PDF</button>
+        </div>
+        <ul class="meta">
+          <li><Icon name="pin" size={15} />{profile.location}</li>
+          <li><a href={profile.github} target="_blank" rel="noreferrer"><Icon name="github" size={15} />Geovani-ol</a></li>
+          <li><a href={profile.linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin" size={15} />LinkedIn</a></li>
+          <li class="print-only"><Icon name="mail" size={15} />{profile.email}</li>
+          <li class="print-only"><Icon name="phone" size={15} />{profile.phone}</li>
+        </ul>
+      </div>
+
+      <div class="hero-photo">
+        <div class="photo-frame">
+          <Image src={foto} alt={`Retrato de ${profile.name} ${profile.lastName}`} width={520} loading="eager" />
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        </div>
+        <div class="terminal mono" aria-hidden="true">
+          <p><span class="t-prompt">~$</span> whoami</p>
+          <p class="t-out">dev full stack · ITM · Morelia</p>
+          <p><span class="t-prompt">~$</span> stack --top</p>
+          <p class="t-out">react · astro · c++ · python</p>
+          <p><span class="t-prompt">~$</span> <span class="caret"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="container stats" aria-label="Resumen">
+      {stats.map((s, i) => (
+        <div class="stat" data-reveal style={`--d:${i * 80}ms`}>
+          <strong>{s.value}</strong>
+          <span>{s.label}</span>
+        </div>
+      ))}
+    </section>
+
+    <!-- EXPERIENCIA -->
+    <section class="section container" id="experiencia">
+      <div class="section-head" data-reveal>
+        <span class="num mono">01</span>
+        <h2>Experiencia</h2>
+        <p class="mono">// trayectoria & logros</p>
+      </div>
+      <ol class="timeline">
+        {experience.map((e, i) => (
+          <li class="tl-item" data-reveal style={`--d:${i * 90}ms`}>
+            <div class="tl-dot"></div>
+            <article class="card tl-card">
+              <header>
+                <span class="badge mono">{e.tag}</span>
+                <span class="period mono">{e.period}</span>
+              </header>
+              <h3>{e.title}</h3>
+              <ul class="bullets">
+                {e.points.map((p) => <li>{p}</li>)}
+              </ul>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section class="section container" id="proyectos">
+      <div class="section-head" data-reveal>
+        <span class="num mono">02</span>
+        <h2>Proyectos</h2>
+        <p class="mono">// {projects.length + 1} proyectos seleccionados</p>
+      </div>
+
+      <article class="featured card" data-reveal>
+        <div class="featured-media">
+          {featured.image && (
+            <Image src={featured.image} alt={`Captura de ${featured.name}`} width={960} />
+          )}
+          <span class="featured-flag mono">★ Proyecto destacado</span>
+        </div>
+        <div class="featured-body">
+          <p class="kind mono">{featured.kind} · {featured.year}</p>
+          <h3>{featured.name}</h3>
+          <p>{featured.description}</p>
+          <ul class="checks">
+            {featured.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+          <div class="tags">{featured.stack.map((t) => <span>{t}</span>)}</div>
+          <div class="links">
+            {featured.demo && <a class="btn btn-solid btn-sm" href={featured.demo} target="_blank" rel="noreferrer"><Icon name="external" size={15} />Ver demo</a>}
+            {featured.repo && <a class="btn btn-ghost btn-sm" href={featured.repo} target="_blank" rel="noreferrer"><Icon name="github" size={15} />Código</a>}
+          </div>
+        </div>
+      </article>
+
+      <div class="project-grid">
+        {projects.map((p, i) => (
+          <article class={`project card accent-${p.accent ?? 'mint'}`} data-reveal style={`--d:${(i % 3) * 80}ms`}>
+            <div class="project-media">
+              {p.image ? (
+                <Image src={p.image} alt={`Captura de ${p.name}`} width={640} />
+              ) : (
+                <div class="placeholder mono" aria-hidden="true">
+                  <span>{p.name}</span>
+                  <small>{p.stack.slice(0, 3).join(' · ')}</small>
+                </div>
+              )}
+            </div>
+            <div class="project-body">
+              <p class="kind mono">{p.kind} · {p.year}</p>
+              <h3>{p.name}</h3>
+              <p>{p.description}</p>
+              <div class="tags">{p.stack.map((t) => <span>{t}</span>)}</div>
+              <div class="links">
+                {p.demo && <a href={p.demo} target="_blank" rel="noreferrer">Demo <Icon name="arrow" size={14} /></a>}
+                {p.repo && <a href={p.repo} target="_blank" rel="noreferrer">GitHub <Icon name="arrow" size={14} /></a>}
+                {!p.demo && !p.repo && <span class="muted mono">Proyecto académico</span>}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- FORMACIÓN + HABILIDADES -->
+    <section class="section container split" id="formacion">
+      <div>
+        <div class="section-head" data-reveal>
+          <span class="num mono">03</span>
+          <h2>Formación</h2>
+        </div>
+        <div class="edu-list">
+          {education.map((ed, i) => (
+            <article class="card edu" data-reveal style={`--d:${i * 80}ms`}>
+              <div class="edu-icon"><Icon name={ed.school.includes('Cisco') ? 'shield' : 'cap'} size={20} /></div>
+              <div>
+                <p class="period mono">{ed.period}{ed.current && <span class="live">● activo</span>}</p>
+                <h3>{ed.degree}</h3>
+                <p class="muted">{ed.school}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div id="habilidades">
+        <div class="section-head" data-reveal>
+          <span class="num mono">04</span>
+          <h2>Habilidades</h2>
+        </div>
+        <article class="card skills" data-reveal>
+          {skills.map((g) => (
+            <div class="skill-group">
+              <p class="mono label">{g.group}</p>
+              <div class="tags">{g.items.map((t) => <span>{t}</span>)}</div>
+            </div>
+          ))}
+        </article>
+        <article class="card langs" data-reveal>
+          <p class="mono label">Idiomas</p>
+          {languages.map((l) => (
+            <div class="lang">
+              <div class="lang-row"><span>{l.name}</span><span class="mono muted">{l.level}</span></div>
+              <div class="bar"><i style={`width:${l.value}%`}></i></div>
+            </div>
+          ))}
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contact container" id="contacto" data-reveal>
+      <p class="chip"><span class="dot"></span>Abierto a oportunidades</p>
+      <h2>Construyamos algo juntos</h2>
+      <p class="lead">¿Tienes una vacante, unas prácticas o un proyecto? Me encantará platicarlo.</p>
+      <div class="contact-grid">
+        <a href={`mailto:${profile.email}`}><Icon name="mail" size={20} /><span class="mono">Correo</span><strong>{profile.email}</strong></a>
+        <a href={profile.linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin" size={20} /><span class="mono">LinkedIn</span><strong>David Geovani Olvera</strong></a>
+        <a href={profile.github} target="_blank" rel="noreferrer"><Icon name="github" size={20} /><span class="mono">GitHub</span><strong>/Geovani-ol</strong></a>
+      </div>
+      <div class="actions center">
+        <a class="btn btn-solid" href={`mailto:${profile.email}`}><Icon name="mail" size={16} />Enviar correo</a>
+        <button class="btn btn-ghost" type="button" data-print><Icon name="download" size={16} />Descargar CV en PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer mono">
+    <span>© {year} David Geovani Olvera Lobato</span>
+    <span>Hecho con Astro</span>
+  </footer>
 </Layout>
